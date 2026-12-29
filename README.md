@@ -1,35 +1,35 @@
-# ✨ Quote Generator with History
+# Quote Generator with History
 
-A simple web application built using Python Flask that fetches random advice from a free API and stores it in an SQLite database.
+A simple web application built using Python Flask that fetches random advice from an online API and stores the fetched results in an SQLite database.
 
-## 🌟 Features
+## Features
 
-- Fetch random advice using an external API.
-- Display advice and its ID.
-- Save advice in an SQLite database.
-- Display the latest 10 entries.
+- Generate new random advice.
+- Display the latest advice.
+- Store generated advice in an SQLite database.
+- Display the last 10 entries in history.
 - Prevent duplicate entries.
-- Show friendly error messages if the API is unavailable.
-- Store fetched date and time.
+- Show a friendly error message if the API is unavailable.
+- Simple and responsive user interface.
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - Python
 - Flask
 - HTML
 - CSS
 - SQLite
-- Requests Library
+- Requests
 - Advice Slip API
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 quote-generator-with-history/
 │
 ├── app.py
 ├── requirements.txt
-├── README.md
+├── quotes.db
 │
 ├── templates/
 │   └── index.html
@@ -38,52 +38,63 @@ quote-generator-with-history/
     └── style.css
 ```
 
-## 🚀 Installation
+## Installation and Setup
 
-1. Clone the repository:
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/AfvanaA/quote-generator-with-history.git
+git clone https://github.com/ThanseerH396/quote-generator-with-history.git
 ```
 
-2. Open the project folder:
+### 2. Open the Project Folder
 
 ```bash
 cd quote-generator-with-history
 ```
 
-3. Install the required packages:
+### 3. Install Required Packages
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Run the application:
+### 4. Run the Application
 
 ```bash
 python app.py
 ```
 
-5. Open your browser and visit:
+### 5. Open in Browser
+
+Visit:
 
 ```text
 http://127.0.0.1:5000/
 ```
 
-## 🌐 Live Demo
-
-https://afvana.pythonanywhere.com/
-
-## 🔗 API Used
+## API Used
 
 Advice Slip API:
 
 https://api.adviceslip.com/advice
 
-## 💾 Database
+The application fetches advice from the API using Python Requests.
 
-SQLite is used to store advice text, author/reference ID, and fetched date and time.
+## Database
 
-## 👩‍💻 Developer
+SQLite is used to store the generated advice.
 
-Afvana A
+Each entry contains:
+
+- ID
+- Advice Text
+- Author Reference
+- Fetched Date and Time
+
+## Live Demo
+
+https://afvana.pythonanywhere.com/
+
+## Author
+
+ThanseerH396
