@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quote Generator</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>✨ Quote Generator</h1>
+
+        <p class="subtitle">
+            Get inspired with a new quote every day!
+        </p>
+
+        <div class="quote-card">
+
+            {% if current_quote %}
+
+                <p class="quote">
+                    "{{ current_quote['text'] }}"
+                </p>
+
+                <p class="author">
+                    — {{ current_quote['author'] }}
+                </p>
+
+            {% else %}
+
+                <p class="quote">
+                    Your inspiration starts here!
+                </p>
+
+                <p class="author">
+                    Generate your first quote.
+                </p>
+
+            {% endif %}
+
+            <a href="{{ url_for('new_quote') }}" class="btn">
+                ✨ Generate New Quote
+            </a>
+
+            {% if message %}
+                <p class="message">{{ message }}</p>
+            {% endif %}
+
+        </div>
+
+        <h2>📖 Quote History</h2>
+
+        {% if history %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Quote</th>
+                    <th>Author</th>
+                    <th>Fetched At</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in history %}
+
+                <tr>
+                    <td>{{ item['text'] }}</td>
+                    <td>{{ item['author'] }}</td>
+                    <td>{{ item['fetched_at'] }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+            <p class="empty">
+                No quotes yet. Generate your first quote!
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
